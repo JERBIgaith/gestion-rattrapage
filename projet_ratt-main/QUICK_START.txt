@@ -1,0 +1,209 @@
+================================================================================
+                    QUICK START GUIDE - FULL STACK APPLICATION
+================================================================================
+
+YOUR PROJECT LOCATIONS:
+Backend:  C:\Users\GAYTH\Desktop\mdm hana\projet_ratt-main
+Frontend: C:\Users\GAYTH\Desktop\mdm hana\projet_ratt_front_admin-main
+
+PREREQUISITES:
+✓ Java 17 - Installed
+✓ MySQL - Running
+✓ Node.js - Required for frontend (check with: node -v)
+
+================================================================================
+                         EASIEST METHOD - ONE COMMAND
+================================================================================
+
+1. Edit start-fullstack.ps1 and add your Gemini API key
+2. Run: ./start-fullstack.ps1
+3. Done! Both backend and frontend will start automatically in new windows
+
+================================================================================
+                         MANUAL METHOD - STEP BY STEP
+================================================================================
+
+================================================================================
+                              STEP-BY-STEP GUIDE
+================================================================================
+
+STEP 1: START THE BACKEND (This Project)
+-----------------------------------------
+
+Option A - Using PowerShell Script (Easiest):
+   1. Edit run.ps1 and replace "your_gemini_api_key_here" with your actual key
+   2. Run: ./run.ps1
+
+Option B - Manual (PowerShell):
+   $env:GEMINI_API_KEY = "your_actual_api_key"
+   $env:DB_PASSWORD = ""
+   ./mvnw spring-boot:run
+
+Option C - Manual (Command Prompt):
+   set GEMINI_API_KEY=your_actual_api_key
+   set DB_PASSWORD=
+   mvnw.cmd spring-boot:run
+
+Backend will start on: http://localhost:8084
+
+Wait until you see: "Started RattrapageApplication in X.XXX seconds"
+
+================================================================================
+
+STEP 2: START THE FRONTEND (Your Other Folder)
+-----------------------------------------------
+
+Open a NEW terminal/command prompt window and navigate to your frontend folder:
+
+   cd "C:\Users\GAYTH\Desktop\mdm hana\projet_ratt_front_admin-main"
+
+   NOTE: Use QUOTES because the path has a space in it!
+
+Then run (depending on your frontend setup):
+
+   For React/Vue/Angular with npm:
+      npm install          (first time only)
+      npm start           (or npm run dev)
+
+   For React with Vite:
+      npm install          (first time only)
+      npm run dev
+
+   For Angular:
+      npm install          (first time only)
+      ng serve
+
+Frontend typically runs on: http://localhost:3000 or http://localhost:4200
+
+================================================================================
+
+STEP 3: ACCESS THE APPLICATION
+-------------------------------
+
+Open your browser and go to:
+   Frontend: http://localhost:3000 (or whatever port your frontend uses)
+   Backend API: http://localhost:8084/api/...
+
+================================================================================
+
+IMPORTANT NOTES:
+----------------
+
+1. ALWAYS start the BACKEND first, then the FRONTEND
+
+2. Keep BOTH terminal windows open while using the application
+
+3. To STOP the application:
+   - Press Ctrl+C in each terminal window
+   - Or close the terminal windows
+
+4. CORS Configuration:
+   - The backend should allow requests from your frontend
+   - Check WebConfig.java for CORS settings
+   - Default should allow http://localhost:3000
+
+5. API Base URL in Frontend:
+   - Make sure your frontend is configured to call: http://localhost:8084/api/
+   - Check your frontend's .env or config file
+
+================================================================================
+
+TROUBLESHOOTING:
+----------------
+
+Problem: "Port already in use"
+Solution: 
+   - Backend: Change server.port in application.properties
+   - Frontend: Usually it will suggest another port automatically
+
+Problem: "Cannot connect to backend"
+Solution:
+   - Make sure backend is running (check terminal)
+   - Verify backend URL in frontend config
+   - Check CORS settings in WebConfig.java
+
+Problem: "Database connection failed"
+Solution:
+   - Check MySQL is running: Get-Service MySQL*
+   - Create database: mysql -u root -e "CREATE DATABASE rattrapage_db;"
+
+Problem: Frontend can't fetch data
+Solution:
+   - Check browser console for errors (F12)
+   - Verify API endpoints match between frontend and backend
+   - Check Network tab in browser DevTools
+
+================================================================================
+
+TYPICAL WORKFLOW:
+-----------------
+
+Terminal 1 (Backend):
+   C:\path\to\backend> ./run.ps1
+   [Wait for "Started RattrapageApplication"]
+
+Terminal 2 (Frontend):
+   C:\path\to\frontend> npm run dev
+   [Wait for "Local: http://localhost:3000"]
+
+Browser:
+   Open http://localhost:3000
+
+================================================================================
+
+AVAILABLE API ENDPOINTS:
+------------------------
+
+Authentication:
+   POST /api/auth/login
+   POST /api/auth/register
+
+Users:
+   GET    /api/users
+   GET    /api/users/{id}
+   POST   /api/users
+   PUT    /api/users/{id}
+   DELETE /api/users/{id}
+
+Absences:
+   GET    /api/absences
+   POST   /api/absences
+   GET    /api/absences/enseignant/{id}
+
+Rattrapages:
+   GET    /api/rattrapages
+   POST   /api/rattrapages
+   PUT    /api/rattrapages/{id}
+
+Classes:
+   GET    /api/classes
+   POST   /api/classes
+
+Matières:
+   GET    /api/matieres
+   POST   /api/matieres
+
+Départements:
+   GET    /api/departements
+   POST   /api/departements
+
+Chat (Gemini AI):
+   POST   /api/chat/ask
+
+Messages:
+   GET    /api/messages
+   POST   /api/messages
+
+(Check your controllers for exact endpoint paths and parameters)
+
+================================================================================
+
+NEED MORE HELP?
+---------------
+
+1. Check HOW_TO_RUN.md for detailed backend instructions
+2. Check SECURITY_SETUP.md for API key setup
+3. Check FIXES_APPLIED.md for what was fixed
+4. Look at application logs in the terminal for error messages
+
+================================================================================
