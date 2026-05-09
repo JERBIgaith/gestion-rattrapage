@@ -1,3 +1,0 @@
-INDEX VERSION 1.134
-C:\Users\GAYTH\Desktop\mdm hana\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\994215273.index
-\Bibliotheque\src\main\java

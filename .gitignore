@@ -1,9 +1,8 @@
-node_modules/
-vendor/
+.metadata/
 .idea/
 .vscode/
-dist/
-build/
+node_modules/
 target/
+build/
+out/
 *.log
-.env.local
